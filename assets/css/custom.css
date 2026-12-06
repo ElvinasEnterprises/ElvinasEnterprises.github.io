@@ -1,0 +1,504 @@
+/*--------------------------------------------------------------
+# custom.css — 9 laboratorinis darbas „CSS stilių kūrimas ir naudojimas"
+# Elvinas Bražionis, DI sistemos, VILNIUS TECH
+#
+# Šis failas įkeliamas PO main.css, todėl jo taisyklės perrašo
+# šablono stilius. Originalus šablono failas nekeičiamas.
+#
+# TURINYS
+#   1. Nuosavi kintamieji
+#   2. Tipografija (šriftai, antraštės h1–h6, pastraipos)
+#   3. Mygtukai su pseudo-klasėmis ir nuorodos
+#   4. Elementų išdėstymas: „Apie", „Patirtis", „Atlikti darbai"
+#   5. Du pasirinkti komponentai: navigacijos juosta ir progreso juostos
+#   P1. PAPILDOMA — sąrašų stilius (counters ir pseudo-elementai)
+#   P2. PAPILDOMA — lentelės stilius
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# 1. Nuosavi kintamieji
+--------------------------------------------------------------*/
+:root {
+  --cv-heading-font: "Space Grotesk", "Segoe UI", sans-serif;
+  --cv-body-font: "Inter", "Segoe UI", sans-serif;
+
+  --cv-ink: #0f1f3d;        /* antraštės — tamsus tamsiai mėlynas */
+  --cv-body: #3a4658;       /* pastraipų tekstas */
+  --cv-accent: #1d4ed8;     /* nuorodos, mygtukai */
+  --cv-accent-dark: #16379f;
+  --cv-line: #dde5f0;       /* kraštinės */
+  --cv-soft: #f4f7fc;       /* švelnus fonas */
+  --cv-shadow: 0 10px 30px rgba(15, 31, 61, 0.08);
+  --cv-shadow-hover: 0 16px 38px rgba(15, 31, 61, 0.16);
+  --cv-radius: 14px;
+}
+
+/*--------------------------------------------------------------
+# 2. Tipografija
+--------------------------------------------------------------*/
+
+/* 2a. Svetainės šriftų šeima — vietoj Roboto/Raleway/Poppins */
+body {
+  font-family: var(--cv-body-font);
+  color: var(--cv-body);
+  font-size: 16.5px;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+/* 2b. Antraštės h1–h6 — skirtingi dydžiai, storiai ir spalvos */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--cv-heading-font);
+  color: var(--cv-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 46px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 25px;
+  font-weight: 600;
+  color: #16305c;
+}
+
+h4 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1c3a6b;
+}
+
+h5 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cv-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h6 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5a6a80;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Skilčių antraštės — nauja brūkšnio spalva vietoj šabloninės */
+.section-title h2 {
+  font-size: 36px;
+  letter-spacing: -0.03em;
+}
+
+.section-title h2::after {
+  background: var(--cv-accent);
+  width: 74px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* 2c. Pastraipos */
+p {
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: var(--cv-body);
+  margin-bottom: 1.05rem;
+}
+
+.section-title p {
+  font-size: 17px;
+  color: #4a5668;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+p.fst-italic {
+  border-left: 3px solid var(--cv-accent);
+  padding-left: 18px;
+  color: #33415a;
+}
+
+/*--------------------------------------------------------------
+# 3. Mygtukai (su pseudo-klasėmis) ir nuorodos
+--------------------------------------------------------------*/
+
+/* 3a. Mygtukai — vietoj apvalios šabloninės piliulės */
+.contact .php-email-form button[type=submit],
+.cv-btn {
+  font-family: var(--cv-heading-font);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--cv-accent) 0%, var(--cv-accent-dark) 100%);
+  border: 2px solid var(--cv-accent-dark);
+  border-radius: 8px;
+  padding: 13px 38px;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.contact .php-email-form button[type=submit]:hover,
+.cv-btn:hover {
+  background: linear-gradient(135deg, var(--cv-accent-dark) 0%, #0f2577 100%);
+  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.38);
+  transform: translateY(-3px);
+}
+
+.contact .php-email-form button[type=submit]:active,
+.cv-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.35);
+  background: #0f2577;
+}
+
+.contact .php-email-form button[type=submit]:focus-visible,
+.cv-btn:focus-visible {
+  outline: 3px solid rgba(29, 78, 216, 0.45);
+  outline-offset: 3px;
+}
+
+/* 3b. Nuorodos turinio dalyje ir poraštėje
+      (navigacijos nuorodos čia neliečiamos — jos aprašytos 5.1 punkte) */
+.main p a,
+.main li a,
+.main caption a,
+.footer .credits a {
+  color: var(--cv-accent);
+  font-weight: 600;
+  text-decoration: none;
+  background-image: linear-gradient(var(--cv-accent), var(--cv-accent));
+  background-size: 0% 2px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease, color 0.3s ease;
+}
+
+.main p a:hover,
+.main li a:hover,
+.main caption a:hover,
+.footer .credits a:hover {
+  color: var(--cv-accent-dark);
+  background-size: 100% 2px;
+}
+
+/*--------------------------------------------------------------
+# 4. Elementų išdėstymas: „Apie", „Patirtis", „Atlikti darbai"
+--------------------------------------------------------------*/
+
+/* 4a. Tarpai (margin ir padding) trijose skiltyse */
+#about,
+#resume,
+#portfolio {
+  padding-top: 85px;
+  padding-bottom: 75px;
+}
+
+#about .section-title,
+#resume .section-title,
+#portfolio .section-title {
+  padding-bottom: 46px;
+}
+
+/* 4b. Turinio blokų išvaizda: kraštinės, užapvalinimai, šešėliai */
+
+/* „Apie" — tekstinė kortelė ir nuotrauka */
+.about .content {
+  padding: 34px 38px;
+  background-color: var(--cv-soft);
+  border: 1px solid var(--cv-line);
+  border-left: 5px solid var(--cv-accent);
+  border-radius: var(--cv-radius);
+  box-shadow: var(--cv-shadow);
+}
+
+.about .content ul li {
+  padding: 7px 0;
+}
+
+.about img {
+  border-radius: var(--cv-radius);
+  border: 1px solid var(--cv-line);
+  box-shadow: var(--cv-shadow);
+}
+
+/* „Patirtis" — kiekvienas įrašas atskira kortelė */
+.resume .resume-item {
+  padding: 20px 24px 18px 26px;
+  margin-bottom: 20px;
+  background-color: #ffffff;
+  border: 1px solid var(--cv-line);
+  border-left: 4px solid var(--cv-accent);
+  border-radius: var(--cv-radius);
+  box-shadow: var(--cv-shadow);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.resume .resume-item:hover {
+  box-shadow: var(--cv-shadow-hover);
+  transform: translateX(4px);
+}
+
+.resume .resume-title {
+  margin-top: 34px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--cv-line);
+}
+
+/* „Atlikti darbai" — paveikslėlių kortelės */
+.portfolio .portfolio-item {
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid var(--cv-line);
+  border-radius: var(--cv-radius);
+  box-shadow: var(--cv-shadow);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.portfolio .portfolio-item:hover {
+  box-shadow: var(--cv-shadow-hover);
+  transform: translateY(-6px);
+}
+
+.portfolio .portfolio-item img {
+  border-radius: 10px;
+}
+
+.portfolio .portfolio-filters li {
+  margin: 0 4px 8px 4px;
+  padding: 9px 22px;
+  border: 1px solid var(--cv-line);
+  border-radius: 8px;
+}
+
+/*--------------------------------------------------------------
+# 5. Du pasirinkti komponentai (keičiama tik išvaizda)
+#    Šie komponentai nesutampa su 2–4 punktuose atnaujintais elementais.
+--------------------------------------------------------------*/
+
+/* 5.1 KOMPONENTAS — navigacijos juosta
+       Pakeista: fonas, kraštinė, užapvalinimas, šešėlis, spalva */
+.navmenu a,
+.navmenu a:focus {
+  background: #ffffff;
+  border: 1px solid var(--cv-line);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 31, 61, 0.07);
+  color: #2b3a52;
+  font-family: var(--cv-heading-font);
+  font-weight: 500;
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus,
+.navmenu li:hover > a {
+  background: linear-gradient(135deg, var(--cv-accent) 0%, var(--cv-accent-dark) 100%);
+  border-color: var(--cv-accent-dark);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
+  color: #ffffff;
+}
+
+/* 5.2 KOMPONENTAS — įgūdžių progreso juostos
+       Pakeista: aukštis, fonas, užapvalinimas, vidinis šešėlis, animacija */
+.skills .progress-bar-wrap {
+  height: 14px;
+  background: #e6ecf6;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  box-shadow: inset 0 2px 5px rgba(15, 31, 61, 0.12);
+  overflow: hidden;
+}
+
+.skills .progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6 0%, var(--cv-accent) 55%, var(--cv-accent-dark) 100%);
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(29, 78, 216, 0.4);
+  transition: width 1.2s ease-in-out;
+}
+
+.skills .progress .skill {
+  font-family: var(--cv-heading-font);
+  font-weight: 600;
+  color: var(--cv-ink);
+  letter-spacing: 0.01em;
+}
+
+.skills .progress .skill .val {
+  color: var(--cv-accent);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/*--------------------------------------------------------------
+# P1. PAPILDOMA — sąrašų stilius (tik „Paslaugų" skiltis)
+--------------------------------------------------------------*/
+
+/* Numeruotas sąrašas — CSS skaitiklis vietoj standartinių numerių */
+.services ol {
+  counter-reset: cv-step;
+  list-style: none;
+  padding-left: 0;
+}
+
+.services ol > li {
+  counter-increment: cv-step;
+  position: relative;
+  padding: 12px 16px 12px 56px;
+  margin-bottom: 12px;
+  background-color: var(--cv-soft);
+  border: 1px solid var(--cv-line);
+  border-radius: 10px;
+}
+
+.services ol > li::before {
+  content: counter(cv-step);
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cv-heading-font);
+  font-weight: 700;
+  font-size: 15px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--cv-accent) 0%, var(--cv-accent-dark) 100%);
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(29, 78, 216, 0.35);
+}
+
+/* Nenumeruotas sąrašas — pseudo-elemento ženkliukas vietoj taško */
+.services ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.services ul > li {
+  position: relative;
+  padding: 8px 0 8px 30px;
+}
+
+.services ul > li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 17px;
+  width: 11px;
+  height: 11px;
+  background: var(--cv-accent);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+/* Įdėtinis sąrašas — vizualiai skiriasi nuo pagrindinio */
+.services ul ul {
+  margin-top: 8px;
+  padding-left: 14px;
+  border-left: 2px dashed #9db6e4;
+}
+
+.services ul ul > li {
+  padding: 4px 0 4px 24px;
+  font-size: 15px;
+  color: #5a6a80;
+}
+
+.services ul ul > li::before {
+  content: "";
+  left: 2px;
+  top: 14px;
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  border: 2px solid #7fa3e0;
+  border-radius: 50%;
+  transform: none;
+}
+
+/*--------------------------------------------------------------
+# P2. PAPILDOMA — lentelės stilius
+--------------------------------------------------------------*/
+.services .table {
+  --bs-table-bg: transparent;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--cv-line);
+  border-radius: var(--cv-radius);
+  overflow: hidden;
+  box-shadow: var(--cv-shadow);
+}
+
+/* Antraštinė eilutė — vizualiai išsiskiria iš duomenų laukų */
+.services .table thead th {
+  background: linear-gradient(135deg, var(--cv-ink) 0%, #1b3566 100%);
+  color: #ffffff;
+  font-family: var(--cv-heading-font);
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border: none;
+}
+
+/* Vienodi langelių vidiniai tarpai ir turinio lygiavimas centre */
+.services .table th,
+.services .table td {
+  padding: 16px;
+  text-align: center;
+  vertical-align: middle;
+  border-color: var(--cv-line);
+}
+
+/* „Zebra" stilius ir eilutės :hover efektas */
+.services .table tbody tr:nth-child(odd) td {
+  background-color: #ffffff;
+}
+
+.services .table tbody tr:nth-child(even) td {
+  background-color: var(--cv-soft);
+}
+
+.services .table tbody tr:hover td {
+  background-color: #e4ecfb;
+  color: var(--cv-ink);
+}
+
+.services .table caption {
+  caption-side: bottom;
+  padding-top: 12px;
+  font-size: 14px;
+  color: #6b7a90;
+  text-align: center;
+}
+
+/*--------------------------------------------------------------
+# Kontrastas ir skaitomumas (6 punktas)
+--------------------------------------------------------------*/
+.services .service-item p,
+.about .content ul li {
+  color: var(--cv-body);
+}
+
+.footer p {
+  color: #4a5668;
+}
