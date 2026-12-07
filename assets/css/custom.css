@@ -144,6 +144,7 @@ p.fst-italic {
 
 /* 3a. Mygtukai — vietoj apvalios šabloninės piliulės */
 .contact .php-email-form button[type=submit],
+.contact .cv-form button[type=submit],
 .cv-btn {
   font-family: var(--cv-heading-font);
   font-size: 15px;
@@ -160,6 +161,7 @@ p.fst-italic {
 }
 
 .contact .php-email-form button[type=submit]:hover,
+.contact .cv-form button[type=submit]:not(:disabled):hover,
 .cv-btn:hover {
   background: linear-gradient(135deg, var(--cv-accent-dark) 0%, #0f2577 100%);
   box-shadow: 0 12px 26px rgba(29, 78, 216, 0.38);
@@ -167,6 +169,7 @@ p.fst-italic {
 }
 
 .contact .php-email-form button[type=submit]:active,
+.contact .cv-form button[type=submit]:not(:disabled):active,
 .cv-btn:active {
   transform: translateY(1px);
   box-shadow: 0 3px 10px rgba(29, 78, 216, 0.35);
@@ -174,6 +177,7 @@ p.fst-italic {
 }
 
 .contact .php-email-form button[type=submit]:focus-visible,
+.contact .cv-form button[type=submit]:focus-visible,
 .cv-btn:focus-visible {
   outline: 3px solid rgba(29, 78, 216, 0.45);
   outline-offset: 3px;
@@ -832,4 +836,162 @@ p.fst-italic {
   .about::after {
     animation: none;
   }
+}
+
+/*--------------------------------------------------------------
+# 11 LD — „JavaScript formos" stiliai
+#
+# Forma nebenaudoja šablono klasės php-email-form, nes šablono
+# validate.js tą klasę perima ir sutrukdytų nuosavam JavaScript.
+# Todėl laukų išvaizda aprašyta čia, išlaikant tą patį stilių.
+--------------------------------------------------------------*/
+.cv-form .cv-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--cv-heading-font);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--cv-ink);
+  letter-spacing: 0.01em;
+}
+
+.cv-form .cv-req {
+  color: #d64545;
+}
+
+.cv-form .form-control {
+  font-size: 15px;
+  padding: 11px 14px;
+  color: var(--cv-body);
+  background-color: #ffffff;
+  border: 1px solid var(--cv-line);
+  border-radius: 8px;
+  box-shadow: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cv-form .form-control:focus {
+  border-color: var(--cv-accent);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+.cv-form .form-control::placeholder {
+  color: #9aa7ba;
+}
+
+/* Klaidinga reikšmė — raudonas rėmelis ir tekstas po lauku */
+.cv-form .form-control.cv-invalid {
+  border-color: #d64545;
+  box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.12);
+}
+
+.cv-form .form-control.cv-valid {
+  border-color: #3f9b5c;
+}
+
+.cv-form .cv-error {
+  display: block;
+  min-height: 18px;
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #d64545;
+}
+
+.cv-form .cv-rating-intro {
+  margin: 10px 0 0;
+  font-family: var(--cv-heading-font);
+  font-weight: 600;
+  color: var(--cv-ink);
+}
+
+/* Mygtukai */
+.cv-form .cv-actions {
+  margin-top: 10px;
+}
+
+.cv-form .cv-actions button {
+  margin: 0 6px;
+}
+
+.contact .cv-form button[type=submit]:disabled {
+  background: #c7d0de;
+  border-color: #b8c3d4;
+  box-shadow: none;
+  color: #ffffff;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cv-form .cv-btn-secondary {
+  font-family: var(--cv-heading-font);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cv-accent);
+  background: #ffffff;
+  border: 2px solid var(--cv-accent);
+  border-radius: 8px;
+  padding: 13px 30px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cv-form .cv-btn-secondary:hover {
+  background: var(--cv-accent);
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+.cv-form .cv-btn-secondary:active {
+  transform: translateY(1px);
+}
+
+/* Formos duomenų išvedimas po forma */
+.cv-result {
+  margin-top: 30px;
+  padding: 24px 28px;
+  background-color: #ffffff;
+  border: 1px solid var(--cv-line);
+  border-left: 5px solid var(--cv-accent);
+  border-radius: var(--cv-radius);
+  box-shadow: var(--cv-shadow);
+}
+
+.cv-result-title {
+  margin-bottom: 14px;
+}
+
+.cv-result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cv-result-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--cv-line);
+}
+
+.cv-result-list li:last-child {
+  border-bottom: none;
+}
+
+.cv-result-key {
+  min-width: 160px;
+  font-weight: 600;
+  color: var(--cv-ink);
+}
+
+.cv-average {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 2px solid var(--cv-line);
+  font-family: var(--cv-heading-font);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cv-accent);
 }

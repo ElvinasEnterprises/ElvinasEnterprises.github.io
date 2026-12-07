@@ -622,35 +622,75 @@
           </div>
 
           <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
+            <form id="cv-contact-form" class="cv-form" novalidate data-aos="fade-up" data-aos-delay="200">
+              <div class="row gy-3">
 
                 <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Jūsų vardas" required="">
+                  <label class="cv-label" for="cv-vardas">Vardas <span class="cv-req">*</span></label>
+                  <input type="text" id="cv-vardas" name="vardas" class="form-control" placeholder="Vardenis" autocomplete="given-name" required>
+                  <span class="cv-error" id="err-vardas"></span>
                 </div>
 
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Jūsų el. paštas" required="">
+                <div class="col-md-6">
+                  <label class="cv-label" for="cv-pavarde">Pavardė <span class="cv-req">*</span></label>
+                  <input type="text" id="cv-pavarde" name="pavarde" class="form-control" placeholder="Pavardenis" autocomplete="family-name" required>
+                  <span class="cv-error" id="err-pavarde"></span>
                 </div>
 
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Tema" required="">
+                <div class="col-md-6">
+                  <label class="cv-label" for="cv-pastas">El. paštas <span class="cv-req">*</span></label>
+                  <input type="email" id="cv-pastas" name="pastas" class="form-control" placeholder="pavardenis@mail.to" autocomplete="email" required>
+                  <span class="cv-error" id="err-pastas"></span>
                 </div>
 
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Žinutė" required=""></textarea>
+                <div class="col-md-6">
+                  <label class="cv-label" for="cv-telefonas">Telefono numeris <span class="cv-req">*</span></label>
+                  <input type="tel" id="cv-telefonas" name="telefonas" class="form-control" placeholder="+370 6xx xxxxx" inputmode="numeric" required>
+                  <span class="cv-error" id="err-telefonas"></span>
                 </div>
 
-                <div class="col-md-12 text-center">
-                  <div class="loading">Siunčiama</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Jūsų žinutė išsiųsta. Ačiū!</div>
+                <div class="col-12">
+                  <label class="cv-label" for="cv-adresas">Adresas <span class="cv-req">*</span></label>
+                  <input type="text" id="cv-adresas" name="adresas" class="form-control" placeholder="Saulėtekio al. 11, Vilnius" required>
+                  <span class="cv-error" id="err-adresas"></span>
+                </div>
 
-                  <button type="submit">Siųsti žinutę</button>
+                <div class="col-12">
+                  <p class="cv-rating-intro">Įvertinkite nuo 1 iki 10:</p>
+                </div>
+
+                <div class="col-md-4">
+                  <label class="cv-label" for="cv-k1">1. Svetainės išvaizda <span class="cv-req">*</span></label>
+                  <input type="number" id="cv-k1" name="k1" class="form-control" min="1" max="10" step="1" placeholder="1-10" required>
+                  <span class="cv-error" id="err-k1"></span>
+                </div>
+
+                <div class="col-md-4">
+                  <label class="cv-label" for="cv-k2">2. Turinio aiškumas <span class="cv-req">*</span></label>
+                  <input type="number" id="cv-k2" name="k2" class="form-control" min="1" max="10" step="1" placeholder="1-10" required>
+                  <span class="cv-error" id="err-k2"></span>
+                </div>
+
+                <div class="col-md-4">
+                  <label class="cv-label" for="cv-k3">3. Projektų kokybė <span class="cv-req">*</span></label>
+                  <input type="number" id="cv-k3" name="k3" class="form-control" min="1" max="10" step="1" placeholder="1-10" required>
+                  <span class="cv-error" id="err-k3"></span>
+                </div>
+
+                <div class="col-12 text-center cv-actions">
+                  <button type="submit" id="cv-submit" disabled>Siųsti</button>
+                  <button type="button" id="cv-reset" class="cv-btn-secondary">Išvalyti</button>
                 </div>
 
               </div>
             </form>
+
+            <!-- Formos duomenų išvedimas (4d ir 5 punktai) -->
+            <div id="cv-result" class="cv-result" hidden>
+              <h4 class="cv-result-title">Pateikti duomenys</h4>
+              <ul id="cv-result-list" class="cv-result-list"></ul>
+              <p id="cv-average" class="cv-average"></p>
+            </div>
           </div><!-- End Contact Form -->
 
         </div>
@@ -705,6 +745,9 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <!-- Nuosavas JavaScript failas (11 LD) -->
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
