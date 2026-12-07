@@ -995,3 +995,293 @@ p.fst-italic {
   font-weight: 600;
   color: var(--cv-accent);
 }
+
+/*--------------------------------------------------------------
+# 12 LD — kompetencijų pažangos modulio stiliai
+--------------------------------------------------------------*/
+.pazanga {
+  background-color: #ffffff;
+}
+
+/* Vartotojo kortelė */
+.pz-profilis {
+  padding: 28px 24px;
+  margin-bottom: 42px;
+  background-color: var(--cv-soft);
+  border: 1px solid var(--cv-line);
+  border-left: 5px solid var(--cv-accent);
+  border-radius: var(--cv-radius);
+  box-shadow: var(--cv-shadow);
+}
+
+.pz-avataras {
+  width: 170px;
+  height: 170px;
+  max-width: 100%;
+  border-radius: 50%;
+  box-shadow: 0 10px 26px rgba(15, 31, 61, 0.18);
+  transition: transform 0.3s ease;
+}
+
+.pz-avataras:hover {
+  transform: scale(1.05);
+}
+
+.pz-antrastes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pz-zyme {
+  padding: 7px 16px;
+  font-family: var(--cv-heading-font);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cv-ink);
+  background: #ffffff;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+}
+
+.pz-zyme-rangas {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--cv-accent) 0%, var(--cv-accent-dark) 100%);
+  border-color: var(--cv-accent-dark);
+}
+
+.pz-zyme-xp {
+  color: var(--cv-accent);
+}
+
+/* Patirties taškų progreso juosta */
+.pz-juosta-remas {
+  height: 18px;
+  background: #e2e9f4;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  box-shadow: inset 0 2px 5px rgba(15, 31, 61, 0.12);
+  overflow: hidden;
+}
+
+.pz-juosta {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6 0%, var(--cv-accent) 55%, var(--cv-accent-dark) 100%);
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.pz-juostos-tekstas {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #5a6a80;
+}
+
+/* Statistika */
+.pz-stat {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.pz-stat-skaicius {
+  display: block;
+  font-family: var(--cv-heading-font);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cv-accent);
+}
+
+.pz-stat small {
+  font-size: 13px;
+  color: #5a6a80;
+}
+
+/* Kanban lenta */
+.pz-stulpelio-antraste {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  font-size: 20px;
+  border-bottom: 2px solid var(--cv-line);
+}
+
+.pz-skaicius {
+  min-width: 28px;
+  padding: 2px 9px;
+  font-family: var(--cv-body-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--cv-accent);
+  border-radius: 999px;
+  text-align: center;
+}
+
+.pz-stulpelis {
+  min-height: 160px;
+  padding: 14px;
+  background-color: var(--cv-soft);
+  border: 1px dashed #c3d2e8;
+  border-radius: var(--cv-radius);
+}
+
+.pz-kortele {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border: 1px solid var(--cv-line);
+  border-left: 4px solid #9aa7ba;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(15, 31, 61, 0.07);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.pz-kortele:last-child {
+  margin-bottom: 0;
+}
+
+.pz-kortele:hover {
+  box-shadow: var(--cv-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.pz-kortele-mokomasi {
+  border-left-color: #f0a73c;
+}
+
+.pz-kortele-atlikta {
+  border-left-color: #3f9b5c;
+}
+
+.pz-kortele-virsus {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pz-kortele-pavadinimas {
+  margin: 0;
+  font-size: 16px;
+}
+
+.pz-kortele-xp {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cv-accent);
+  background: #eaf0fd;
+  border-radius: 999px;
+}
+
+.pz-pasirinkimas {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 14px;
+  color: var(--cv-body);
+  background-color: #ffffff;
+  border: 1px solid var(--cv-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pz-pasirinkimas:focus {
+  outline: none;
+  border-color: var(--cv-accent);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+.pz-tuscia {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: #8694a8;
+  text-align: center;
+}
+
+/* Pasiekimai */
+.pz-poskyris {
+  margin: 44px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--cv-line);
+}
+
+.pz-pasiekimas {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  height: 100%;
+  padding: 18px;
+  border-radius: var(--cv-radius);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+}
+
+.pz-pasiekimas-uzrakintas {
+  background: #f3f5f8;
+  border: 1px dashed #c3cedd;
+  opacity: 0.72;
+}
+
+.pz-pasiekimas-atrakintas {
+  background: #ffffff;
+  border: 1px solid var(--cv-accent);
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.18);
+  opacity: 1;
+}
+
+.pz-pasiekimo-zenklas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  font-size: 22px;
+  border-radius: 50%;
+}
+
+.pz-pasiekimas-uzrakintas .pz-pasiekimo-zenklas {
+  color: #8694a8;
+  background: #e4e9f1;
+}
+
+.pz-pasiekimas-atrakintas .pz-pasiekimo-zenklas {
+  color: #ffffff;
+  background: linear-gradient(135deg, #f5b53d 0%, #e09620 100%);
+}
+
+.pz-pasiekimo-pavadinimas {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.pz-pasiekimo-aprasymas {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #5a6a80;
+}
+
+.pz-pasiekimo-busena {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.pz-pasiekimas-uzrakintas .pz-pasiekimo-busena {
+  color: #6b7a90;
+  background: #dfe5ee;
+}
+
+.pz-pasiekimas-atrakintas .pz-pasiekimo-busena {
+  color: #ffffff;
+  background: #3f9b5c;
+}

@@ -268,3 +268,360 @@
   });
 
 })();
+
+/**
+ * ============================================================
+ * 12 laboratorinis darbas — „JavaScript funkcijų taikymas"
+ * Interaktyvus vartotojo kompetencijų pažangos modulis
+ *
+ * FUNKCIJOS
+ *   nustatytiLygi()        — pagal XP grąžina lygį ir rangą
+ *   suskaiciuotiXp()       — bendras XP iš „Atlikta" būsenos įgūdžių
+ *   atvaizduotiKorteles()  — dinamiškai sukuria įgūdžių korteles
+ *   atnaujintiPazanga()    — XP, lygis, rangas ir progreso juosta
+ *   atnaujintiStatistika() — bendras, atliktų skaičius ir procentas
+ *   atnaujintiAvatara()    — ikonėlės keitimas pagal lygį (if / else)
+ *   atvaizduotiPasiekimus()— pasiekimų kortelės ir jų būsena
+ *   issaugotiBusenas()     — įrašymas į naršyklės vietinę saugyklą
+ *   atkurtiBusenas()       — atkūrimas iš vietinės saugyklos
+ *   perpiesti()            — visų modulio dalių perskaičiavimas
+ * ============================================================
+ */
+
+(function () {
+  "use strict";
+
+  document.addEventListener("DOMContentLoaded", function () {
+
+    var modulis = document.getElementById("pazanga");
+    if (!modulis) {
+      return;
+    }
+
+    var SAUGYKLOS_RAKTAS = "cv-igudziu-busenos";
+    var BUSENOS = ["Planuojama", "Mokomasi", "Atlikta"];
+
+    /* Lygių ir rangų lentelė (4b punktas) */
+    var LYGIAI = [
+      { lygis: 1, nuo: 0, iki: 50, rangas: "Pradedantysis" },
+      { lygis: 2, nuo: 50, iki: 150, rangas: "Praktikantas" },
+      { lygis: 3, nuo: 150, iki: 300, rangas: "Specialistas" },
+      { lygis: 4, nuo: 300, iki: Infinity, rangas: "Profesionalas" }
+    ];
+
+    /* 2a — įgūdžiai aprašyti masyve, sudarytame iš objektų.
+       XP reikšmės nuo 20 iki 80, bendra suma 450 (reikalaujama ne mažiau 300). */
+    var igudziai = [
+      { id: "python", pavadinimas: "Python", busena: "Atlikta", xp: 80 },
+      { id: "duomenys", pavadinimas: "Duomenų analizė", busena: "Atlikta", xp: 60 },
+      { id: "git", pavadinimas: "Git ir GitHub", busena: "Atlikta", xp: 40 },
+      { id: "matlab", pavadinimas: "MATLAB", busena: "Atlikta", xp: 30 },
+      { id: "ml", pavadinimas: "Mašininis mokymasis", busena: "Mokomasi", xp: 70 },
+      { id: "sql", pavadinimas: "SQL duomenų bazės", busena: "Mokomasi", xp: 50 },
+      { id: "js", pavadinimas: "JavaScript", busena: "Planuojama", xp: 40 },
+      { id: "dl", pavadinimas: "Gilieji neuroniniai tinklai", busena: "Planuojama", xp: 80 }
+    ];
+
+    /* Pasiekimai (papildoma užduotis) */
+    var pasiekimai = [
+      {
+        id: "atradejas",
+        pavadinimas: "Įgūdžių atradėjas",
+        aprasymas: "Atlikite bent 1 įgūdį",
+        zenklas: "bi-compass",
+        salyga: function (b) { return b.atlikta >= 1; }
+      },
+      {
+        id: "meistras",
+        pavadinimas: "Įgūdžių meistras",
+        aprasymas: "Atlikite bent 4 įgūdžius",
+        zenklas: "bi-award",
+        salyga: function (b) { return b.atlikta >= 4; }
+      },
+      {
+        id: "ekspertas",
+        pavadinimas: "Įgūdžių ekspertas",
+        aprasymas: "Pasiekite 4 lygį",
+        zenklas: "bi-trophy",
+        salyga: function (b) { return b.lygis >= 4; }
+      }
+    ];
+
+    /*----------------------------------------------------------
+      Pagalbinė: būsenos pavadinimas -> konteinerio id dalis
+    ----------------------------------------------------------*/
+    function busenosRaktas(busena) {
+      if (busena === "Planuojama") { return "planuojama"; }
+      if (busena === "Mokomasi") { return "mokomasi"; }
+      return "atlikta";
+    }
+
+    /*----------------------------------------------------------
+      1 funkcija — lygio ir rango nustatymas pagal XP
+    ----------------------------------------------------------*/
+    function nustatytiLygi(xp) {
+      var rastas = LYGIAI[0];
+      LYGIAI.forEach(function (eilute) {
+        if (xp >= eilute.nuo) {
+          rastas = eilute;
+        }
+      });
+      return rastas;
+    }
+
+    /*----------------------------------------------------------
+      2 funkcija — bendras XP.
+      3c ir 3d punktai: skaičiuojami tik „Atlikta" būsenos įgūdžiai,
+      todėl perkėlus įgūdį atgal jo taškai iš sumos dingsta savaime.
+    ----------------------------------------------------------*/
+    function suskaiciuotiXp() {
+      var suma = 0;
+      igudziai.forEach(function (igudis) {
+        if (igudis.busena === "Atlikta") {
+          suma += igudis.xp;
+        }
+      });
+      return suma;
+    }
+
+    /*----------------------------------------------------------
+      3 funkcija — įgūdžių kortelių atvaizdavimas.
+      2d punktas: kortelės kuriamos tik JavaScript kalba.
+    ----------------------------------------------------------*/
+    function atvaizduotiKorteles() {
+      BUSENOS.forEach(function (busena) {
+        var stulpelis = document.getElementById("pz-stulpelis-" + busenosRaktas(busena));
+        stulpelis.innerHTML = "";
+
+        var kiekis = 0;
+
+        igudziai.forEach(function (igudis) {
+          if (igudis.busena !== busena) {
+            return;
+          }
+          kiekis += 1;
+
+          var kortele = document.createElement("article");
+          kortele.className = "pz-kortele pz-kortele-" + busenosRaktas(busena);
+
+          var virsus = document.createElement("div");
+          virsus.className = "pz-kortele-virsus";
+
+          var pavadinimas = document.createElement("h4");
+          pavadinimas.className = "pz-kortele-pavadinimas";
+          pavadinimas.textContent = igudis.pavadinimas;
+
+          var xpZenklas = document.createElement("span");
+          xpZenklas.className = "pz-kortele-xp";
+          xpZenklas.textContent = igudis.xp + " XP";
+
+          virsus.appendChild(pavadinimas);
+          virsus.appendChild(xpZenklas);
+
+          /* 3a — būsenos keitimas į bet kurią iš trijų */
+          var pasirinkimas = document.createElement("select");
+          pasirinkimas.className = "pz-pasirinkimas";
+          pasirinkimas.setAttribute("aria-label", "Įgūdžio „" + igudis.pavadinimas + "“ būsena");
+
+          BUSENOS.forEach(function (variantas) {
+            var punktas = document.createElement("option");
+            punktas.value = variantas;
+            punktas.textContent = variantas;
+            if (variantas === igudis.busena) {
+              punktas.selected = true;
+            }
+            pasirinkimas.appendChild(punktas);
+          });
+
+          /* 3b — kortelė perkeliama be puslapio perkrovimo */
+          pasirinkimas.addEventListener("change", function () {
+            igudis.busena = pasirinkimas.value;
+            issaugotiBusenas();
+            perpiesti();
+          });
+
+          kortele.appendChild(virsus);
+          kortele.appendChild(pasirinkimas);
+          stulpelis.appendChild(kortele);
+        });
+
+        if (kiekis === 0) {
+          var tuscia = document.createElement("p");
+          tuscia.className = "pz-tuscia";
+          tuscia.textContent = "Šioje būsenoje įgūdžių nėra.";
+          stulpelis.appendChild(tuscia);
+        }
+
+        document.getElementById("pz-sk-" + busenosRaktas(busena)).textContent = kiekis;
+      });
+    }
+
+    /*----------------------------------------------------------
+      4 funkcija — XP, lygis, rangas ir progreso juosta
+    ----------------------------------------------------------*/
+    function atnaujintiPazanga(xp, lygioInfo) {
+      document.getElementById("pz-xp").textContent = xp;
+      document.getElementById("pz-lygis").textContent = lygioInfo.lygis;
+      document.getElementById("pz-rangas").textContent = lygioInfo.rangas;
+
+      var juosta = document.getElementById("pz-juosta");
+      var tekstas = document.getElementById("pz-juostos-tekstas");
+
+      if (lygioInfo.lygis === 4) {
+        /* 5d — pasiekus aukščiausią lygį rodomas maksimalus progresas */
+        juosta.style.width = "100%";
+        tekstas.textContent = "Pasiektas aukščiausias lygis — " + xp + " XP.";
+      } else {
+        /* 5b — progresas nuo einamojo lygio pradžios iki kito lygio ribos */
+        var ilgis = lygioInfo.iki - lygioInfo.nuo;
+        var nueita = xp - lygioInfo.nuo;
+        var procentai = Math.round((nueita / ilgis) * 100);
+        juosta.style.width = procentai + "%";
+        tekstas.textContent = "Iki " + (lygioInfo.lygis + 1) + " lygio liko " +
+          (lygioInfo.iki - xp) + " XP (" + procentai + " % nuo " +
+          lygioInfo.nuo + " iki " + lygioInfo.iki + " XP).";
+      }
+    }
+
+    /*----------------------------------------------------------
+      5 funkcija — įgūdžių statistika
+    ----------------------------------------------------------*/
+    function atnaujintiStatistika(atlikta) {
+      var viso = igudziai.length;
+      var procentai = viso === 0 ? 0 : Math.round((atlikta / viso) * 100);
+
+      document.getElementById("pz-viso").textContent = viso;
+      document.getElementById("pz-atlikta").textContent = atlikta;
+      document.getElementById("pz-proc").textContent = procentai + "%";
+    }
+
+    /*----------------------------------------------------------
+      6 funkcija — vartotojo ikonėlė pagal lygį (7d punktas).
+      Naudojami sąlyginiai operatoriai if / else; sumažėjus lygiui
+      automatiškai grąžinama žemesnio lygio ikonėlė.
+    ----------------------------------------------------------*/
+    function atnaujintiAvatara(lygis) {
+      var avataras = document.getElementById("pz-avataras");
+      var kelias;
+
+      if (lygis === 1) {
+        kelias = "assets/img/avataras-1.svg";
+      } else if (lygis === 2) {
+        kelias = "assets/img/avataras-2.svg";
+      } else if (lygis === 3) {
+        kelias = "assets/img/avataras-3.svg";
+      } else {
+        kelias = "assets/img/avataras-4.svg";
+      }
+
+      if (avataras.getAttribute("src") !== kelias) {
+        avataras.setAttribute("src", kelias);
+      }
+    }
+
+    /*----------------------------------------------------------
+      7 funkcija — pasiekimų kortelės
+    ----------------------------------------------------------*/
+    function atvaizduotiPasiekimus(busena) {
+      var vieta = document.getElementById("pz-pasiekimai");
+      vieta.innerHTML = "";
+
+      pasiekimai.forEach(function (pasiekimas) {
+        var atrakintas = pasiekimas.salyga(busena);
+
+        var stulpelis = document.createElement("div");
+        stulpelis.className = "col-lg-4 col-md-6";
+
+        var kortele = document.createElement("div");
+        kortele.className = "pz-pasiekimas " +
+          (atrakintas ? "pz-pasiekimas-atrakintas" : "pz-pasiekimas-uzrakintas");
+
+        var zenklas = document.createElement("span");
+        zenklas.className = "pz-pasiekimo-zenklas";
+        var ikona = document.createElement("i");
+        ikona.className = "bi " + (atrakintas ? pasiekimas.zenklas : "bi-lock");
+        zenklas.appendChild(ikona);
+
+        var tekstai = document.createElement("div");
+
+        var pavadinimas = document.createElement("h4");
+        pavadinimas.className = "pz-pasiekimo-pavadinimas";
+        pavadinimas.textContent = pasiekimas.pavadinimas;
+
+        var aprasymas = document.createElement("p");
+        aprasymas.className = "pz-pasiekimo-aprasymas";
+        aprasymas.textContent = pasiekimas.aprasymas;
+
+        var busenosZyme = document.createElement("span");
+        busenosZyme.className = "pz-pasiekimo-busena";
+        busenosZyme.textContent = atrakintas ? "Atrakinta" : "Neatrakinta";
+
+        tekstai.appendChild(pavadinimas);
+        tekstai.appendChild(aprasymas);
+        tekstai.appendChild(busenosZyme);
+
+        kortele.appendChild(zenklas);
+        kortele.appendChild(tekstai);
+        stulpelis.appendChild(kortele);
+        vieta.appendChild(stulpelis);
+      });
+    }
+
+    /*----------------------------------------------------------
+      8 ir 9 funkcijos — vietinė saugykla (papildoma užduotis)
+    ----------------------------------------------------------*/
+    function issaugotiBusenas() {
+      try {
+        var irasas = {};
+        igudziai.forEach(function (igudis) {
+          irasas[igudis.id] = igudis.busena;
+        });
+        localStorage.setItem(SAUGYKLOS_RAKTAS, JSON.stringify(irasas));
+      } catch (klaida) {
+        /* Jei saugykla neprieinama, modulis vis tiek veikia */
+        console.warn("Nepavyko išsaugoti būsenų:", klaida);
+      }
+    }
+
+    function atkurtiBusenas() {
+      try {
+        var tekstas = localStorage.getItem(SAUGYKLOS_RAKTAS);
+        if (!tekstas) {
+          return;
+        }
+        var irasas = JSON.parse(tekstas);
+        igudziai.forEach(function (igudis) {
+          if (BUSENOS.indexOf(irasas[igudis.id]) !== -1) {
+            igudis.busena = irasas[igudis.id];
+          }
+        });
+      } catch (klaida) {
+        console.warn("Nepavyko atkurti būsenų:", klaida);
+      }
+    }
+
+    /*----------------------------------------------------------
+      10 funkcija — viso modulio perskaičiavimas
+    ----------------------------------------------------------*/
+    function perpiesti() {
+      var xp = suskaiciuotiXp();
+      var lygioInfo = nustatytiLygi(xp);
+
+      var atlikta = igudziai.filter(function (igudis) {
+        return igudis.busena === "Atlikta";
+      }).length;
+
+      atvaizduotiKorteles();
+      atnaujintiPazanga(xp, lygioInfo);
+      atnaujintiStatistika(atlikta);
+      atnaujintiAvatara(lygioInfo.lygis);
+      atvaizduotiPasiekimus({ atlikta: atlikta, lygis: lygioInfo.lygis, xp: xp });
+    }
+
+    /* Paleidimas: jei saugykloje yra įrašas — atkuriamas, kitaip
+       naudojama pradinė masyve aprašyta būsena */
+    atkurtiBusenas();
+    perpiesti();
+  });
+
+})();

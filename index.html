@@ -54,6 +54,7 @@
         <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i><span>Pagrindinis</span></a></li>
         <li><a href="#about"><i class="bi bi-person navicon"></i><span>Apie</span></a></li>
         <li><a href="#skills"><i class="bi bi-bar-chart navicon"></i><span>Įgūdžiai</span></a></li>
+        <li><a href="#pazanga"><i class="bi bi-trophy navicon"></i><span>Pažanga</span></a></li>
         <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span>Patirtis</span></a></li>
         <li><a href="#portfolio"><i class="bi bi-images navicon"></i><span>Atlikti darbai</span></a></li>
         <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i><span>Paslaugos</span></a></li>
@@ -220,6 +221,91 @@
       </div>
 
     </section><!-- /Skills Section -->
+
+    <!-- Kompetencijų pažangos modulis (12 LD) -->
+    <section id="pazanga" class="pazanga section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Kompetencijų pažanga</h2>
+        <p>Interaktyvus modulis: keiskite įgūdžių būsenas ir stebėkite, kaip keičiasi patirties taškai,
+          lygis, rangas ir pasiekimai. Visos kortelės sukuriamos JavaScript kalba.</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Vartotojo kortelė: ikonėlė, lygis, rangas, XP ir progreso juosta -->
+        <div class="row gy-4 align-items-center pz-profilis">
+
+          <div class="col-lg-3 text-center">
+            <img id="pz-avataras" src="assets/img/avataras-1.svg" width="200" height="200"
+              class="pz-avataras" alt="Vartotojo ikonėlė, atitinkanti pasiektą lygį">
+          </div>
+
+          <div class="col-lg-9">
+            <div class="pz-antrastes">
+              <span class="pz-zyme">Lygis <strong id="pz-lygis">1</strong></span>
+              <span class="pz-zyme pz-zyme-rangas" id="pz-rangas">Pradedantysis</span>
+              <span class="pz-zyme pz-zyme-xp"><strong id="pz-xp">0</strong> XP</span>
+            </div>
+
+            <div class="pz-juosta-remas">
+              <div class="pz-juosta" id="pz-juosta"></div>
+            </div>
+            <p class="pz-juostos-tekstas" id="pz-juostos-tekstas"></p>
+
+            <!-- Statistika -->
+            <div class="row pz-stat">
+              <div class="col-4">
+                <span class="pz-stat-skaicius" id="pz-viso">0</span>
+                <small>įgūdžių iš viso</small>
+              </div>
+              <div class="col-4">
+                <span class="pz-stat-skaicius" id="pz-atlikta">0</span>
+                <small>atlikta</small>
+              </div>
+              <div class="col-4">
+                <span class="pz-stat-skaicius" id="pz-proc">0%</span>
+                <small>atlikta procentais</small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Įgūdžių progreso lenta (Skill Kanban) -->
+        <div class="row gy-4 pz-lenta">
+
+          <div class="col-lg-4">
+            <h3 class="pz-stulpelio-antraste">
+              Planuojama <span class="pz-skaicius" id="pz-sk-planuojama">0</span>
+            </h3>
+            <div class="pz-stulpelis" id="pz-stulpelis-planuojama"></div>
+          </div>
+
+          <div class="col-lg-4">
+            <h3 class="pz-stulpelio-antraste">
+              Mokomasi <span class="pz-skaicius" id="pz-sk-mokomasi">0</span>
+            </h3>
+            <div class="pz-stulpelis" id="pz-stulpelis-mokomasi"></div>
+          </div>
+
+          <div class="col-lg-4">
+            <h3 class="pz-stulpelio-antraste">
+              Atlikta <span class="pz-skaicius" id="pz-sk-atlikta">0</span>
+            </h3>
+            <div class="pz-stulpelis" id="pz-stulpelis-atlikta"></div>
+          </div>
+
+        </div>
+
+        <!-- Pasiekimai -->
+        <h3 class="pz-poskyris">Pasiekimai</h3>
+        <div class="row gy-4" id="pz-pasiekimai"></div>
+
+      </div>
+
+    </section><!-- /Kompetencijų pažangos modulis -->
 
     <!-- Resume Section -->
     <section id="resume" class="resume section">
